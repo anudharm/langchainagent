@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "repository-doc-agent"
+version = "0.1.0"
+description = "LangChain-based agent that checks out repositories, generates documentation, and opens pull requests."
+readme = "README.md"
+authors = [{ name = "AI Assistant", email = "assistant@example.com" }]
+requires-python = ">=3.10"
+dependencies = [
+    "langchain>=0.1.0",
+    "langchain-openai>=0.1.0",
+    "langgraph>=0.0.50",
+    "langfuse>=2.0.0",
+    "typer>=0.9",
+    "pydantic>=1.10,<3",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "black>=23.0",
+    "ruff>=0.1.7",
+]
+
+[project.scripts]
+repo-doc-agent = "repo_doc_agent.cli:main"
